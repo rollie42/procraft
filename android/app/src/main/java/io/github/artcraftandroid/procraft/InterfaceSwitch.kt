@@ -54,6 +54,8 @@ object InterfaceSwitch {
                 action = from.action
                 setDataAndType(from.data, from.type)
                 from.extras?.let { putExtras(it) }
+                // the folder to open is the app's own to name: any app can start MainActivity with one
+                removeExtra(OPEN_ARTWORK)
                 // what a file shared to the app may be read with
                 addFlags(from.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION))
                 clipData = from.clipData

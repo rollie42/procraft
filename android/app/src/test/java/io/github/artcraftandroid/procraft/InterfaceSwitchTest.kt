@@ -71,6 +71,17 @@ class InterfaceSwitchTest {
     }
 
     @Test
+    fun a_folder_another_app_names_is_not_handed_on() {
+        val sent = Intent(Intent.ACTION_MAIN).putExtra(InterfaceSwitch.OPEN_ARTWORK, "/sdcard/Download/a1").putExtra("other", "kept")
+        val i = InterfaceSwitch.intentFor(context, InterfaceChoice.PHONE, sent, null)
+        assertNull(i.getStringExtra(InterfaceSwitch.OPEN_ARTWORK))
+        assertEquals("kept", i.getStringExtra("other"))
+        // the app's own still is
+        val own = InterfaceSwitch.intentFor(context, InterfaceChoice.PHONE, sent, "/data/artworks/a1")
+        assertEquals("/data/artworks/a1", own.getStringExtra(InterfaceSwitch.OPEN_ARTWORK))
+    }
+
+    @Test
     fun the_light_interface_is_one_setting_for_both_interfaces() {
         // the full interface's own preferences file and name for it
         val full = context.getSharedPreferences("interface", android.content.Context.MODE_PRIVATE)
